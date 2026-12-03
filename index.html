@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261107230352">
+<meta name="build" content="20261128114309">
 <script>/* auto-actualizar: compara el sello de esta copia con el del servidor y recarga una sola vez */
 (function(){try{if(!/^https?:/.test(location.protocol))return;var me=document.querySelector('meta[name=build]').content;if(me==='0')return;
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
@@ -5474,11 +5474,14 @@ async function valCurvaImprimir() {
   const datosObra = [['ENTIDAD:', ob.doc_entidad || ob.cliente], ['OBRA:', ob.doc_obra || obraNombre], ['CONTRATISTA:', ob.doc_contratista || ob.entidad], ['SUPERVISIÓN:', ob.doc_supervision]]
     .filter(x => x[1]).map(([k, v2]) => `<div class="vld-dato"><b>${esc(k)}</b><span>${esc(String(v2).toUpperCase())}</span></div>`).join('');
   const ult = [...VL_CURVA].reverse().find(p => p.e != null), corte = ult ? ult.etq : '';
-  // número del adicional (como en «Plazo y ampliaciones»): una columna; si hubiera varios, el rótulo los lista (Adicional N° 01, 02…)
+  // número del adicional: SOLO los del último CAO aprobado (con partidas en una línea base aprobada); uno con resolución pero sin CAO no se rotula.
+  // Una columna; si hubiera varios, el rótulo los lista (Adicional N° 01, 02…)
   let adics = [];
   try {
-    const [vp, pg] = await Promise.all([get(`/v_lb_prestaciones?obra_id=eq.${OBRA.id}&select=numero,adicional_partidas&order=numero`), get(`/prestaciones?obra_id=eq.${OBRA.id}&tipo=eq.adicional&select=numero&order=numero`)]);
-    const n = new Set(); let k = 0; vp.forEach(p => { if (p.adicional_partidas > 0) n.add(++k); }); pg.forEach(p => n.add(p.numero)); adics = [...n].sort((a, b) => a - b);
+    const [lbs, vp, pg] = await Promise.all([get(`/linea_base_versiones?obra_id=eq.${OBRA.id}&select=*&order=numero`), get(`/v_lb_prestaciones?obra_id=eq.${OBRA.id}&select=numero,adicional_partidas&order=numero`), get(`/prestaciones?obra_id=eq.${OBRA.id}&tipo=eq.adicional&select=numero,lb_numero&order=numero`)]);
+    const apr = new Set(lbs.filter(l => l.estado == null || l.estado === 'aprobado').map(l => l.numero)), n = new Set(); let k = 0;
+    vp.forEach(p => { if (!(p.adicional_partidas > 0)) return; k++; if (apr.has(p.numero)) { const reg = pg.find(x => x.lb_numero === p.numero); n.add(reg ? reg.numero : k); } });
+    adics = [...n].sort((a, b) => a - b);
   } catch (e) { adics = []; }
   const rotAd = adics.length ? `ADICIONAL${adics.length > 1 ? 'ES' : ''} N° ${adics.map(adiN0).join(', ')}` : 'ADICIONAL';
   const anchos = [34, 150, 118, 84, 118, 118, 62, 62, 118, 84, 118, 118, 62, 62];   // el adicional es la columna más angosta

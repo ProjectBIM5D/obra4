@@ -1,0 +1,2 @@
+import{Ai as e,Fi as t,i as n,r}from"./installSVGRenderer-7YrKpysZ.js";function i(i,a,o){a=t(a)&&{coordDimensions:a}||e({encodeDefine:i.getEncode()},a);var s=i.getSource(),c=r(s,a).dimensions,l=new n(c,i);return l.initData(s,o),l}export{i as t};
+//# sourceMappingURL=createSeriesDataSimply-KpZFZNg3.js.map
