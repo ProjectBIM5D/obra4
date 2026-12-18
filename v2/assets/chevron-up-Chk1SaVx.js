@@ -1,0 +1,2 @@
+import{d as e}from"./ui-CKiixgRT.js";var t={name:`chevron-up`,size:24,node:[[`path`,{d:`m18 15-6-6-6 6`,key:`153udz`}]]};t.node;var n=e(t);export{n as t};
+//# sourceMappingURL=chevron-up-Chk1SaVx.js.map
