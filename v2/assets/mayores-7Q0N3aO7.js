@@ -1,0 +1,2 @@
+function e(e,t,n=new Set){let r=new Map;for(let e of t)r.set(e.nodo_id,(r.get(e.nodo_id)??0)+(Number(e.metrado??0)||0));let i=new Map;for(let t of e){let e=r.get(t.id)??0,a=e-t.metrado;a>Math.max(.005,t.metrado*5e-4)&&!n.has(t.id)&&i.set(t.id,{ejecutado:e,exceso:Math.round(a*1e4)/1e4})}return i}export{e as t};
+//# sourceMappingURL=mayores-7Q0N3aO7.js.map

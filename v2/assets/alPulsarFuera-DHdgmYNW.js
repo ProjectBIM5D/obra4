@@ -1,0 +1,2 @@
+var e=e=>({onPointerDown:e=>{e.currentTarget.dataset.fuera=e.target===e.currentTarget?`1`:``},onPointerUp:e=>{e.target!==e.currentTarget&&(e.currentTarget.dataset.fuera=``)},onClick:t=>{let n=t.currentTarget,r=t.target===n&&n.dataset.fuera===`1`;n.dataset.fuera=``,r&&e()}});export{e as t};
+//# sourceMappingURL=alPulsarFuera-DHdgmYNW.js.map
