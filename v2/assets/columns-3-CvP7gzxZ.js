@@ -1,2 +1,0 @@
-import{d as e}from"./ui-mBaE3mS_.js";var t={name:`columns-3`,size:24,node:[[`rect`,{width:`18`,height:`18`,x:`3`,y:`3`,rx:`2`,key:`afitv7`}],[`path`,{d:`M9 3v18`,key:`fh3hqa`}],[`path`,{d:`M15 3v18`,key:`14nvp0`}]],aliases:[`panels-left-right`]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=columns-3-CvP7gzxZ.js.map
