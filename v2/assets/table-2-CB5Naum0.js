@@ -1,2 +1,0 @@
-import{d as e}from"./ui-fUk66SQ7.js";var t={name:`table-2`,size:24,node:[[`path`,{d:`M3 9h18`,key:`1pudct`}],[`path`,{d:`M9 3v18`,key:`fh3hqa`}],[`rect`,{x:`3`,y:`3`,width:`18`,height:`18`,rx:`2`,key:`h1oib`}]]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=table-2-CB5Naum0.js.map
