@@ -1,2 +1,0 @@
-import{d as e}from"./ui-B1PBH2B1.js";var t={name:`chevron-up`,size:24,node:[[`path`,{d:`m18 15-6-6-6 6`,key:`153udz`}]]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=chevron-up-QMmQtLjm.js.map
