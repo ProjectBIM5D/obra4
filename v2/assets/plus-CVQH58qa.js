@@ -1,2 +1,0 @@
-import{d as e}from"./ui-CZTB7Q16.js";var t={name:`plus`,size:24,node:[[`path`,{d:`M5 12h14`,key:`1ays0h`}],[`path`,{d:`M12 5v14`,key:`s699le`}]]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=plus-CVQH58qa.js.map

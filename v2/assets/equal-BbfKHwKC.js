@@ -1,2 +1,0 @@
-import{d as e}from"./ui-CZTB7Q16.js";var t={name:`equal`,size:24,node:[[`line`,{x1:`5`,x2:`19`,y1:`9`,y2:`9`,key:`1nwqeh`}],[`line`,{x1:`5`,x2:`19`,y1:`15`,y2:`15`,key:`g8yjpy`}]]};t.node;var n=e(t);export{n as t};
-//# sourceMappingURL=equal-BbfKHwKC.js.map
