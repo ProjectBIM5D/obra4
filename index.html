@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261128114309">
+<meta name="build" content="20261219230439">
 <script>/* auto-actualizar: compara el sello de esta copia con el del servidor y recarga una sola vez */
 (function(){try{if(!/^https?:/.test(location.protocol))return;var me=document.querySelector('meta[name=build]').content;if(me==='0')return;
 fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
-var m=h.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==me){var n=+sessionStorage.getItem('panel_upd')||0;if(n<2){sessionStorage.setItem('panel_upd',n+1);location.replace(location.pathname+location.search+(location.search?'&':'?')+'_='+Date.now());}}
+var m=h.match(/<meta name="build" content="([^"]+)"/);if(m&&m[1]!==me){var n=+sessionStorage.getItem('panel_upd')||0;if(n<2){sessionStorage.setItem('panel_upd',n+1);location.replace(location.pathname+location.search+(location.search?'&':'?')+'_='+Date.now()+location.hash);}}
 else sessionStorage.removeItem('panel_upd');}).catch(function(){});}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <!-- si se añade a la pantalla de inicio (tablet/celular) se abre sin la barra del navegador -->
@@ -1890,7 +1890,7 @@ h1,h3,.card .value,.hhr-pie b{letter-spacing:-.2px;}
 .pl-lk.pl-lc{stroke:#e53935;stroke-width:1.4;opacity:1;} .pl-flc{fill:#e53935;}
 :root[data-theme="dark"] .pl-lk.pl-lc{stroke:#f05252;} :root[data-theme="dark"] .pl-flc{fill:#f05252;}
 .pl-ot{fill:#64748b;font-size:6px;} .pl-otc{fill:#c62828;}
-/* menú lateral por grupos plegables (Inicio · Planificación · Producción · Costos · Control de gestión · Recursos · Contrato · BIM · Administración) */
+/* menú lateral por grupos plegables (Inicio · Planificación · Producción · Control de obra · Costos · Recursos · Contrato · BIM · Administración) */
 .nav{gap:2px;padding:10px 10px 14px;}
 .nav-g{padding-top:2px;} .nav-g + .nav-g{border-top:1px solid rgba(128,140,190,.18);margin-top:4px;padding-top:6px;}
 .nav .nav-gh{padding:7px 10px 5px;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut);background:transparent;gap:8px;}
@@ -2898,17 +2898,27 @@ document.addEventListener('DOMContentLoaded', function(){ try { var m = document
         <button type="button" class="nav-gh" data-grupo="planificacion" aria-expanded="true"><span class="ni">📅</span><span class="nt">Planificación</span><i class="nav-chev"></i></button>
         <div class="nav-gb">
           <button data-pane="plan" title="Plan de ejecución (meta) con vínculos, ruta crítica y duraciones sugeridas por el APU meta; compara contra las líneas base del contrato"><span class="ni">🗓️</span><span class="nt">Plan maestro</span></button>
-          <button data-pane="lookahead" title="Plan de 4 semanas"><span class="ni">📅</span><span class="nt">Look Ahead</span></button>
-          <button data-pane="pts" title="Meta y real por día"><span class="ni">📆</span><span class="nt">Plan semanal</span></button>
-          <button data-pane="ppc" title="Porcentaje de actividades completadas"><span class="ni">📈</span><span class="nt">PPC</span></button>
         </div>
       </div>
       <div class="nav-g" data-g="produccion">
         <button type="button" class="nav-gh" data-grupo="produccion" aria-expanded="true"><span class="ni">🏗️</span><span class="nt">Producción</span><i class="nav-chev"></i></button>
         <div class="nav-gb">
+          <button data-pane="lookahead" title="Plan de 4 semanas"><span class="ni">📅</span><span class="nt">Look Ahead</span></button>
+          <button data-pane="pts" title="Meta y real por día"><span class="ni">📆</span><span class="nt">Plan semanal</span></button>
           <button data-pane="parte" title="Registrar avance"><span class="ni">📝</span><span class="nt">Parte diario</span></button>
+          <button data-pane="ppc" title="Porcentaje de actividades completadas"><span class="ni">📈</span><span class="nt">PPC</span></button>
           <button type="button" class="prox" disabled title="Próximamente · avance físico real por partida y frente"><span class="ni">📐</span><span class="nt">Avance de obra</span><span class="nav-tag">pronto</span></button>
           <button type="button" class="prox" disabled title="Próximamente · rendimiento real contra el APU meta"><span class="ni">⚙️</span><span class="nt">Rendimientos</span><span class="nav-tag">pronto</span></button>
+        </div>
+      </div>
+      <div class="nav-g" data-g="gestion">
+        <button type="button" class="nav-gh" data-grupo="gestion" aria-expanded="true"><span class="ni">📊</span><span class="nt">Control de obra</span><i class="nav-chev"></i></button>
+        <div class="nav-gb">
+          <button type="button" class="prox" disabled title="Próximamente · hoy se ve en el Dashboard"><span class="ni">📉</span><span class="nt">Curva S</span><span class="nav-tag">pronto</span></button>
+          <button type="button" data-pane="valorganado" title="Curva S y valor ganado con dos bases: venta (ingreso) y meta (costo). PV, EV, AC, SPI y CPI"><span class="ni">🎯</span><span class="nt">Valor ganado</span></button>
+          <button type="button" class="prox" disabled title="Próximamente · margen venta − costo real y proyección"><span class="ni">💹</span><span class="nt">Resultado operativo</span><span class="nav-tag">pronto</span></button>
+          <button type="button" class="prox" disabled title="Próximamente · pronóstico de costo, plazo e ingreso"><span class="ni">🔭</span><span class="nt">Proyecciones</span><span class="nav-tag">pronto</span></button>
+          <button type="button" class="prox" disabled title="Próximamente · tablero de indicadores"><span class="ni">📌</span><span class="nt">Indicadores KPI</span><span class="nav-tag">pronto</span></button>
         </div>
       </div>
       <div class="nav-g" data-g="costos">
@@ -2930,16 +2940,6 @@ document.addEventListener('DOMContentLoaded', function(){ try { var m = document
           <button data-pane="vzk" data-solo="tradicional" title="Índices unificados del INEI y K de cada mes: se importan una vez y sirven a todas las obras"><span class="ni">📈</span><span class="nt">Índices INEI</span></button>
           <button data-pane="vzcfg" data-solo="tradicional" title="Configuración del contrato: fórmula K (una por tipo de valorización) y adelantos. Se hace una vez"><span class="ni">⚙️</span><span class="nt">Configuración</span></button>
           <button data-pane="valorizaciones" data-solo="tradicional" hidden style="display:none" title="Metrados del mes por partida"><span class="ni">📏</span><span class="nt">Metrados</span></button>
-        </div>
-      </div>
-      <div class="nav-g" data-g="gestion">
-        <button type="button" class="nav-gh" data-grupo="gestion" aria-expanded="true"><span class="ni">📊</span><span class="nt">Control de gestión</span><i class="nav-chev"></i></button>
-        <div class="nav-gb">
-          <button type="button" class="prox" disabled title="Próximamente · hoy se ve en el Dashboard"><span class="ni">📉</span><span class="nt">Curva S</span><span class="nav-tag">pronto</span></button>
-          <button type="button" data-pane="valorganado" title="Curva S y valor ganado con dos bases: venta (ingreso) y meta (costo). PV, EV, AC, SPI y CPI"><span class="ni">🎯</span><span class="nt">Valor ganado</span></button>
-          <button type="button" class="prox" disabled title="Próximamente · margen venta − costo real y proyección"><span class="ni">💹</span><span class="nt">Resultado operativo</span><span class="nav-tag">pronto</span></button>
-          <button type="button" class="prox" disabled title="Próximamente · pronóstico de costo, plazo e ingreso"><span class="ni">🔭</span><span class="nt">Proyecciones</span><span class="nav-tag">pronto</span></button>
-          <button type="button" class="prox" disabled title="Próximamente · tablero de indicadores"><span class="ni">📌</span><span class="nt">Indicadores KPI</span><span class="nav-tag">pronto</span></button>
         </div>
       </div>
       <div class="nav-g" data-g="recursos">
@@ -4037,8 +4037,8 @@ const INI_IC = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const INI_META = {
   resumen:       { desc: 'Avance, curva S, mapa y cronograma', color: '#3B82F6', ic: LUCIDE['layout-dashboard'] },
   valorizaciones:{ desc: 'Valorización mensual, reajuste y adelantos', color: '#EC4899', g: 'costos', ic: LUCIDE['receipt'] },
-  planificacion: { desc: 'Plan maestro, Look Ahead y PPC', color: '#8B5CF6', g: 'ejecucion', ic: LUCIDE['calendar-range'] },
-  produccion:    { desc: 'Parte diario y avance en campo', color: '#F59E0B', g: 'ejecucion', ic: LUCIDE['hard-hat'] },
+  planificacion: { desc: 'Plan maestro: qué, cuándo y con qué', color: '#8B5CF6', g: 'ejecucion', ic: LUCIDE['calendar-range'] },
+  produccion:    { desc: 'Look Ahead, plan semanal, parte diario y PPC', color: '#F59E0B', g: 'ejecucion', ic: LUCIDE['hard-hat'] },
   costos:        { desc: 'Presupuesto, partidas de control y flujo de caja', color: '#10B981', g: 'costos', ic: LUCIDE['circle-dollar-sign'] },
   gestion:       { desc: 'Valor ganado e indicadores', color: '#6366F1', g: 'costos', ic: LUCIDE['chart-no-axes-combined'] },
   recursos:      { desc: 'Horas-hombre, materiales y equipos', color: '#14B8A6', g: 'ejecucion', ic: LUCIDE['package'] },
@@ -4176,6 +4176,15 @@ document.addEventListener('change', (e) => {
 });
 try { iniControles(document.documentElement.dataset.pane === 'inicio'); } catch (e) { console.warn('Inicio (controles):', e); }
 try { inicioPintar(); } catch (e) { /* los datos de la obra llegan después: aplicarResumen vuelve a pintarlo */ }
+// el panel nuevo enlaza aquí con «#pantalla»: se abre esa pantalla y no el Inicio, apenas llegan los datos de la obra (se espera hasta 15 s)
+{ const h = location.hash.slice(1); let n = 0;
+  const abrir = () => { try {
+    if (!OBRA && ++n < 100) return setTimeout(abrir, 150);
+    const b = document.querySelector(`#nav button[data-pane="${h}"]`);
+    if (!b || document.documentElement.dataset.pane !== 'inicio') return;   // si ya elegiste otra pantalla, no se cambia
+    history.replaceState(null, '', location.pathname + location.search); b.click();
+  } catch (e) { console.warn('Inicio (enlace directo):', e); } };
+  if (/^[a-z0-9]+$/.test(h)) setTimeout(abrir, 0); }
 // ── confirmaciones dentro de la página: la ventana del navegador (confirm) saca de la pantalla completa; esta no ──
 function confirmarInfo(m) {
   if (/^Eliminar el registro de prestaci/i.test(m)) return { titulo: 'Eliminar registro', si: 'Eliminar', peligro: true };
