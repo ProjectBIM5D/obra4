@@ -1,0 +1,2 @@
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{n as t}from"./jsx-runtime-CldxteV5.js";var n=e(t(),1),r=[[`PEN`,`Soles (PEN)`],[`USD`,`Dólares (USD)`]],i=`PEN`,a=new Set,o=e=>e===`USD`?`USD`:`PEN`,s=(e=i)=>e===`USD`?`US$`:`S/`,c=(e=i)=>e===`USD`?`DÓLARES AMERICANOS`:`SOLES`,l=e=>r.find(([t])=>t===e)?.[1]??``;function u(e){let t=o(e);t!==i&&(i=t,a.forEach(e=>e()))}var d=()=>(0,n.useSyncExternalStore)(e=>(a.add(e),()=>{a.delete(e)}),()=>i);export{l as a,c as i,o as n,s as o,u as r,d as s,r as t};
+//# sourceMappingURL=moneda-DXSImrZI.js.map
