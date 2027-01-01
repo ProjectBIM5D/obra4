@@ -1,0 +1,2 @@
+import{B as e}from"./createLucideIcon-C5-ZCQD8.js";import{i as t}from"./obra-CBkBGdqp.js";var n=async n=>e(`valor_ganado_datos`,{p_obra:(await t()).id,p_version:n||null}),r=async(n,r,i)=>e(`valor_ganado_partidas`,{p_obra:(await t()).id,p_mes:`${n}-01`,p_version:r||null,p_frente:i||null});export{n,r as t};
+//# sourceMappingURL=datos-Cl-2jllA.js.map
