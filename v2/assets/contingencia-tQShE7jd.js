@@ -1,2 +1,0 @@
-import{B as e}from"./createLucideIcon-CDuJaQt2.js";import{a as t,i as n}from"./obra-Br29fd-P.js";async function r(){return e(`riesgos_contingencia`,{p_obra:(await n()).id}).catch(t(null))}export{r as t};
-//# sourceMappingURL=contingencia-tQShE7jd.js.map
